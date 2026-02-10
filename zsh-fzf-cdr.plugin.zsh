@@ -1,5 +1,7 @@
 fzf-cdr() {
-  local out=$(cdr -l | awk '{print $2}' | fzf --reverse --height 40% --query "$LBUFFER" --expect=ctrl-j)
+  local fzf_opts="${ZSH_FZF_CDR_FZF_OPTS:=--reverse --height 40%}"
+  local expect_key="${ZSH_FZF_CDR_EXPECT_KEY:=ctrl-j}"
+  local out=$(cdr -l | awk '{print $2}' | fzf ${=fzf_opts} --query "$LBUFFER" --expect=$expect_key)
 
   # fzfがキャンセルされた（Escなど）場合は何もしない
   local ret=$?
